@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BoostVoice — Maquette HTML &amp; CSS Complète</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation & Thème en CSS pur (0 ligne de JavaScript) -->
+  <input class="sr-state" type="checkbox" id="theme-toggle">
+  <input class="sr-state" type="radio" name="view" id="v-feed" checked>
+  <input class="sr-state" type="radio" name="view" id="v-courses">
+  <input class="sr-state" type="radio" name="view" id="v-coach">
+  <input class="sr-state" type="radio" name="view" id="v-reading">
+  <input class="sr-state" type="radio" name="view" id="v-toefl">
+  <input class="sr-state" type="radio" name="view" id="v-exam">
+  <input class="sr-state" type="radio" name="view" id="v-call">
+  <input class="sr-state" type="radio" name="view" id="v-chat">
+  <input class="sr-state" type="radio" name="view" id="v-arena">
+  <input class="sr-state" type="radio" name="view" id="v-profile">
+  <input class="sr-state" type="radio" name="view" id="v-onboarding">
+  <input class="sr-state" type="radio" name="view" id="v-admin">
+
+  <div class="app-shell">
+
+    <!-- ==================== SIDEBAR FIXE ==================== -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-row">
+          <span class="brand">SpeakFlow</span>
+          <span class="brand-badge">MAQUETTE</span>
+        </div>
+
+        <nav class="nav-group" aria-label="Navigation principale">
+          <span class="nav-section-label">Apprentissage</span>
+          <label class="nav-item" for="v-feed">
+            <span>Flux &amp; Écoute</span>
+            <span class="nav-hint">A2</span>
+          </label>
+          <label class="nav-item" for="v-courses">
+            <span>Cours &amp; Vidéos</span>
+            <span class="nav-hint new">NEW</span>
+          </label>
+          <label class="nav-item" for="v-coach">
+            <span>Mon Coach IA</span>
+            <span class="nav-hint">Maya</span>
+          </label>
+          <label class="nav-item" for="v-reading">
+            <span>Reading &amp; Micro</span>
+            <span class="nav-hint">Voix</span>
+          </label>
+          <label class="nav-item" for="v-toefl">
+            <span>TOEFL Studio</span>
+            <span class="nav-hint">Bêta</span>
+          </label>
+          <label class="nav-item" for="v-exam">
+            <span>Examen du Boss</span>
+            <span class="nav-hint">A2→B1</span>
+          </label>
+
+          <span class="nav-section-label">Pratique &amp; Social</span>
+          <label class="nav-item" for="v-call">
+            <span>Appel Coach</span>
+            <span class="nav-hint">Live</span>
+          </label>
+          <label class="nav-item" for="v-chat">
+            <span>Messages</span>
+            <span class="nav-hint">Pairs</span>
+          </label>
+          <label class="nav-item" for="v-arena">
+            <span>Battles &amp; Arène</span>
+            <span class="nav-hint">Défis</span>
+          </label>
+
+          <span class="nav-section-label">Compte &amp; Admin</span>
+          <label class="nav-item" for="v-profile">
+            <span>Mon Profil</span>
+            <span class="nav-hint">Privé</span>
+          </label>
+          <label class="nav-item" for="v-onboarding">
+            <span>Test Vocal A1–C2</span>
+            <span class="nav-hint">30s</span>
+          </label>
+          <label class="nav-item" for="v-admin">
+            <span>Super Admin</span>
+            <span class="nav-hint">Logs</span>
+          </label>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <label class="quota-card" for="v-call">
+          <div class="quota-title">Quotas Coach en temps réel</div>
+          <div class="quota-row"><span>Vidéo</span><strong>5/5</strong></div>
+          <div class="quota-row"><span>Audio</span><strong>10/10</strong></div>
+        </label>
+
+        <label class="user-pill" for="v-profile">
+          <div class="avatar-circle">D</div>
+          <div class="user-info">
+            <strong><span>Daniel</span><span class="mono" style="color:var(--accent-text)">A2</span></strong>
+            <small>1 280 XP · 72%</small>
+          </div>
+        </label>
+
+        <label class="theme-toggle-btn" for="theme-toggle">
+          <span>Mode Clair / Sombre</span>
+          <span class="mono" style="font-size:10px;opacity:0.7">CSS</span>
+        </label>
+      </div>
+    </aside>
+
+    <!-- ==================== WORKSPACE PRINCIPAL ==================== -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>SpeakFlow · Maquette UI/UX de référence</h2>
+          <p>Niveau A2 actif · Coach attribué : Maya · Prototype HTML/CSS autonome (0 JS)</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="btn btn-outline btn-sm" for="v-courses">Prochaine étape</label>
+          <label class="btn btn-primary btn-sm" for="v-onboarding">Test Vocal</label>
+        </div>
+      </header>
+
+      <main class="viewport">
+
+        <!-- 1. FLUX & ÉCOUTE -->
+        <section id="panel-feed" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Voice Stories · Écoute rapide sans effort</p>
+                <h3>Communauté active (A1 → C2)</h3>
+              </div>
+              <span class="tag emerald">Cliquez pour écouter</span>
+            </div>
+            <div class="stories-strip">
+              <div class="story-item"><div class="story-ring"><div class="story-ring-inner">M</div></div><span>Maya</span><small>Coach A2</small></div>
+              <div class="story-item"><div class="story-ring"><div class="story-ring-inner">L</div></div><span>Liam</span><small>UK · B1</small></div>
+              <div class="story-item"><div class="story-ring"><div class="story-ring-inner">C</div></div><span>Chidi</span><small>NG · A1</small></div>
+              <div class="story-item"><div class="story-ring"><div class="story-ring-inner">S</div></div><span>Sophia</span><small>US · C1</small></div>
+              <div class="story-item"><div class="story-ring"><div class="story-ring-inner">E</div></div><span>Elena</span><small>B2</small></div>
+              <div class="story-item"><div class="story-ring"><div class="story-ring-inner">A</div></div><span>Alex</span><small>US · A2</small></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Micro-Podcast · Niveau A2 · Tech &amp; Football</p>
+                <h3>L'analyse en 90 secondes</h3>
+                <p>Généré selon tes centres d'intérêt. Écoute d'abord sans lire la transcription.</p>
+              </div>
+              <span class="tag indigo">01:28</span>
+            </div>
+            <div class="waveform" aria-hidden="true">
+              <i style="height:35%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:45%"></i>
+              <i style="height:70%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:65%"></i>
+              <i style="height:40%"></i><i style="height:80%"></i><i style="height:90%"></i><i style="height:55%"></i>
+              <i style="height:72%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:38%"></i>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+              <button type="button" class="btn btn-primary">Écouter l'épisode</button>
+              <button type="button" class="btn btn-outline">Afficher la transcription</button>
+              <label for="v-courses" class="btn btn-outline">Aller aux cours A2 →</label>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="card">
+              <span class="muted">Listening</span>
+              <div class="kpi-value">78%</div>
+              <div class="progress-bar emerald"><span style="width:78%"></span></div>
+            </div>
+            <div class="card">
+              <span class="muted">Speaking</span>
+              <div class="kpi-value">64%</div>
+              <div class="progress-bar amber"><span style="width:64%"></span></div>
+            </div>
+            <div class="card">
+              <span class="muted">Reading</span>
+              <div class="kpi-value">71%</div>
+              <div class="progress-bar"><span style="width:71%"></span></div>
+            </div>
+            <div class="card">
+              <span class="muted">Writing</span>
+              <div class="kpi-value">59%</div>
+              <div class="progress-bar amber"><span style="width:59%"></span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. COURS & DIVERTISSEMENT (Verrouillé sur le niveau) -->
+        <section id="panel-courses" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Parcours vidéo verrouillé sur le niveau A2</p>
+                <h3>Prochaine étape : Module 2 — Parler d'hier (Past Simple)</h3>
+                <p>Un apprenant A1 ne voit jamais les vidéos A2. Les modules se débloquent dans l'ordre.</p>
+              </div>
+              <span class="tag indigo">1 / 4 validé</span>
+            </div>
+
+            <div class="grid-2">
+              <div class="video-placeholder">
+                <div class="play-btn">▶</div>
+                <strong>Past Simple en contexte réel (6 min)</strong>
+                <small style="opacity:0.75">Lecteur YouTube intégré directement (sans quitter SpeakFlow)</small>
+              </div>
+              <div class="list-stack">
+                <div class="module-row">
+                  <div><strong>1. Routine &amp; présent</strong><br><small class="muted">5 min · Validé</small></div>
+                  <span class="tag emerald">✓ Fait</span>
+                </div>
+                <div class="module-row active">
+                  <div><strong>2. Parler d'hier (Past Simple)</strong><br><small class="muted">6 min · À faire maintenant</small></div>
+                  <span class="tag indigo">Actif</span>
+                </div>
+                <div class="module-row locked">
+                  <div><strong>3. Commander &amp; voyager</strong><br><small class="muted">7 min · Débloqué après le 2</small></div>
+                  <span class="tag">Verrouillé</span>
+                </div>
+                <div class="module-row locked">
+                  <div><strong>4. Mini-bilan oral A2 → B1</strong><br><small class="muted">8 min · Préparation Boss</small></div>
+                  <span class="tag">Verrouillé</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Méthode active en 3 étapes</p>
+                <h3>Consigne orale du Coach Maya + validation alternée Micro / Écrit</h3>
+              </div>
+              <span class="tag amber">Mode alterné : Micro</span>
+            </div>
+            <div class="grid-3">
+              <div class="step-card">
+                <span class="step-num">ÉTAPE 1</span>
+                <strong>Entendre &amp; répéter</strong>
+                <p class="muted">Même sans tout comprendre, répète la phrase à voix haute pour entraîner l'oreille et la bouche.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">ÉTAPE 2</span>
+                <strong>Comprendre &amp; répéter</strong>
+                <p class="muted">Lis l'exemple clair expliqué par ton coach, puis répète avec la bonne intonation.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">ÉTAPE 3</span>
+                <strong>Dire avec tes mots</strong>
+                <p class="muted">Explique ce que tu as retenu en anglais (alternance micro / écrit pour ne pas fatiguer).</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;">
+              <input class="input" type="text" placeholder="Ex: Yesterday I watched a football match and cooked dinner...">
+              <button type="button" class="btn btn-primary">Évaluer</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Onglet Divertissement</p>
+                <h3>Clips courts filtrés selon tes goûts</h3>
+                <p>Dessins animés / Films / Séries adaptés à ton profil (ex : Comédie, Sci-Fi, Animation).</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm">Rafraîchir</button>
+            </div>
+            <div class="grid-3">
+              <div class="step-card"><strong>Comedy Short · 4 min</strong><span class="muted">À la fin : résume la blague en 2 phrases.</span></div>
+              <div class="step-card"><strong>Animation Scene · 5 min</strong><span class="muted">Idéal pour travailler les expressions courantes.</span></div>
+              <div class="step-card"><strong>Tech Doc Clip · 6 min</strong><span class="muted">Vocabulaire simple selon tes passions.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. MON COACH IA -->
+        <section id="panel-coach" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Architecture polymorphique · Niveau A2</p>
+                <h3>Maya · Mentor A2 (Dynamique &amp; Sociale)</h3>
+                <p>Attribuée automatiquement selon ton niveau. Passe l'examen du Boss pour débloquer Liam (B1).</p>
+              </div>
+              <label for="v-call" class="btn btn-primary btn-sm">Appeler en direct</label>
+            </div>
+            <div class="list-stack">
+              <div class="bubble coach">
+                Hey Daniel! Tell me one thing you did yesterday using the past simple.
+                <div class="bubble-tip">FR : Salut Daniel ! Dis-moi une chose que tu as faite hier au passé simple.</div>
+              </div>
+              <div class="bubble user">
+                Yesterday I go to the gym and I talk with my friend.
+              </div>
+              <div class="bubble coach">
+                Nice effort! Say: "Yesterday I <strong>went</strong> to the gym and I <strong>talked</strong> with my friend."
+                <div class="bubble-tip">Astuce : "go" devient "went" au passé, et les verbes réguliers prennent "-ed".</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;">
+              <input class="input" type="text" placeholder="Réponds en anglais ou pose une question en français...">
+              <button type="button" class="btn btn-primary">Envoyer</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. READING & MICRO -->
+        <section id="panel-reading" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Lecture à voix haute · Sujet : Technologie</p>
+                <h3>The Evolution of Smartphones</h3>
+                <p>Lis le paragraphe au micro pour obtenir une analyse de fluidité et de prononciation.</p>
+              </div>
+              <span class="tag indigo">A2</span>
+            </div>
+            <p style="font-size:16px;line-height:1.75;padding:16px;border-radius:12px;background:var(--surface-alt);">
+              “Twenty years ago, mobile phones were mostly used for calls and short messages. Today, they help us learn languages, watch videos, and stay connected with friends across the world.”
+            </p>
+            <div style="display:flex;gap:10px;margin-top:14px;">
+              <button type="button" class="btn btn-primary">Démarrer la lecture micro</button>
+              <button type="button" class="btn btn-outline">Écouter le modèle</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. TOEFL STUDIO -->
+        <section id="panel-toefl" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Parcours indépendant · Min. 1h/jour</p>
+                <h3>TOEFL Studio (Bêta)</h3>
+                <p>Choisis l'ordre de tes 4 épreuves et valide ton quota quotidien.</p>
+              </div>
+              <span class="tag emerald">Série : 4 jours</span>
+            </div>
+            <div class="grid-4">
+              <div class="step-card"><span class="step-num">1. LISTENING</span><strong>Compréhension</strong><small class="muted">15 min / jour</small></div>
+              <div class="step-card"><span class="step-num">2. SPEAKING</span><strong>Expression orale</strong><small class="muted">15 min / jour</small></div>
+              <div class="step-card"><span class="step-num">3. READING</span><strong>Analyse écrite</strong><small class="muted">15 min / jour</small></div>
+              <div class="step-card"><span class="step-num">4. WRITING</span><strong>Rédaction</strong><small class="muted">15 min / jour</small></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. EXAMEN DU BOSS -->
+        <section id="panel-exam" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Passage officiel CEFR</p>
+                <h3>Examen du Boss : A2 → B1 (Maya)</h3>
+                <p>Validation stricte sur les 4 compétences. Moyenne requise ≥ 75% (surveillance anti-triche active).</p>
+              </div>
+              <span class="tag amber">Seuil : 75%</span>
+            </div>
+            <div class="grid-2">
+              <div class="step-card"><strong>Listening</strong><span class="muted">Compréhension d'une situation du quotidien.</span></div>
+              <div class="step-card"><strong>Speaking</strong><span class="muted">Réponse orale structurée au passé simple.</span></div>
+              <div class="step-card"><strong>Reading</strong><span class="muted">Texte court + questions de sens précis.</span></div>
+              <div class="step-card"><strong>Writing</strong><span class="muted">Paragraphe de 5 phrases sans erreur de base.</span></div>
+            </div>
+            <div style="margin-top:16px;">
+              <button type="button" class="btn btn-primary">Lancer l'examen A2 → B1</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. APPEL COACH (Vidéo / Audio) -->
+        <section id="panel-call" class="view-panel">
+          <div class="grid-2">
+            <div class="card-dark">
+              <div class="avatar-stage">
+                <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+                  <span class="tag" style="background:rgba(255,255,255,0.12);color:#fff;">Américain (US)</span>
+                  <span class="tag" style="background:#059669;color:#fff;">Live Audio</span>
+                </div>
+                <div class="avatar-silhouette">M</div>
+                <div style="width:100%;display:flex;justify-content:space-between;align-items:flex-end;">
+                  <div>
+                    <strong style="font-size:17px;">Maya · A2</strong><br>
+                    <small style="color:#94a3b8;">Mode MVP : images animées + voix Gemini Live (upgradable vers HeyGen / Simli)</small>
+                  </div>
+                  <span class="mono" style="font-size:12px;color:#a5b4fc;">01:14</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;">
+                <button type="button" class="btn btn-outline btn-sm">Couper micro</button>
+                <button type="button" class="btn btn-sm" style="background:#e11d48;color:#fff;">Raccrocher</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">Transcription &amp; Feedback</p>
+                  <h3>Conseil d'articulation en direct</h3>
+                </div>
+              </div>
+              <div class="list-stack">
+                <div class="step-card">
+                  <span class="step-num">COACH</span>
+                  <p>Watch the <strong>"th"</strong> sound in <em>think</em> and <em>today</em>. Place your tongue gently between your teeth.</p>
+                </div>
+                <div class="step-card">
+                  <span class="step-num">QUOTA</span>
+                  <p class="muted">Vidéo : 5/5 restantes · Audio : 10/10 restantes. Note : dans la version future, un avatar vidéo HeyGen/Simli peut remplacer cette scène.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. MESSAGERIE (Connect) -->
+        <section id="panel-chat" class="view-panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3>Discussions &amp; Groupes</h3></div>
+              <div class="list-stack">
+                <div class="module-row active">
+                  <div><strong>Alex (A2)</strong><br><small class="muted">En ligne · Note vocale reçue</small></div>
+                  <span class="tag emerald">Actif</span>
+                </div>
+                <div class="module-row">
+                  <div><strong>Sophia (C1)</strong><br><small class="muted">Club Oral B1–C2</small></div>
+                  <span class="tag">Groupe</span>
+                </div>
+                <div class="module-row">
+                  <div><strong>Chidi (A1)</strong><br><small class="muted">Passion : Football</small></div>
+                  <span class="tag">DM</span>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>Alex · Correction native intégrée</h3></div>
+              <div class="list-stack">
+                <div class="bubble coach">
+                  Hey Daniel! What are your plans this weekend?
+                  <div class="bubble-tip">FR : Salut Daniel ! Quels sont tes plans ce week-end ?</div>
+                </div>
+                <div class="bubble user">
+                  I want to go at the beach tomorrow with my friends.
+                </div>
+                <div class="step-card">
+                  <span class="step-num">SUGGESTION NATIVE</span>
+                  <span class="muted">“I'm planning to hit the beach tomorrow with my friends.”</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. ARÈNE & BATTLES -->
+        <section id="panel-arena" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Communauté &amp; Défis à la demande</p>
+                <h3>Battles, Pitchs 60s &amp; Concours</h3>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm">Lancer un défi</button>
+            </div>
+            <div class="grid-2">
+              <div class="step-card">
+                <span class="tag indigo" style="width:fit-content">PITCH · B1</span>
+                <strong>L'IA au travail (60s)</strong>
+                <p class="muted">Convaincs un investisseur en 3 à 5 phrases en anglais.</p>
+                <span class="mono" style="font-size:12px;color:var(--emerald)">Meilleur score : 91/100 (Sophia)</span>
+              </div>
+              <div class="step-card">
+                <span class="tag amber" style="width:fit-content">BATTLE · A2</span>
+                <strong>Ville vs Campagne</strong>
+                <p class="muted">Défends ton point de vue avec 2 raisons concrètes.</p>
+                <span class="mono" style="font-size:12px;color:var(--accent-text)">Ouvert à tous</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. MON PROFIL -->
+        <section id="panel-profile" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="avatar-circle lg">D</div>
+                <div>
+                  <h3>Daniel</h3>
+                  <p class="muted">Niveau verrouillé : A2 · Hobbies visibles uniquement sur ta fiche</p>
+                </div>
+              </div>
+              <span class="tag emerald">Statut en ligne visible</span>
+            </div>
+            <div class="grid-2">
+              <div class="step-card">
+                <span class="step-num">STYLE DE COACH VISUEL</span>
+                <strong>Humain naturel / Dessin animé / Les 3</strong>
+                <p class="muted">Si l'utilisateur n'aime pas les dessins animés, l'interface ne propose que le coach réaliste.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">GOÛTS DIVERTISSEMENT</span>
+                <strong>Comédie · Tech · Animation</strong>
+                <p class="muted">Utilisés pour rechercher des extraits courts en anglais sur YouTube.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. TEST VOCAL INITIAL -->
+        <section id="panel-onboarding" class="view-panel">
+          <div class="card hero-stage">
+            <div class="mic-ring">🎤</div>
+            <p class="eyebrow">Calibrage vocal A1–C2 · 30 secondes</p>
+            <h1>Parle naturellement pour découvrir ton niveau</h1>
+            <p class="muted" style="max-width:520px;">
+              Pas de QCM scolaire. Raconte ce que tu aimes en anglais (ou en mélangeant français et anglais). Ton niveau et ton coach personnel sont attribués automatiquement.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <button type="button" class="btn btn-primary">Démarrer l'analyse vocale</button>
+              <label for="v-feed" class="btn btn-outline">Retour au Flux</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. SUPER ADMIN -->
+        <section id="panel-admin" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Contrôle global · Super Admin</p>
+                <h3>Utilisateurs, Quotas &amp; Journaux d'audit</h3>
+              </div>
+              <span class="tag indigo">8 comptes</span>
+            </div>
+            <table class="table">
+              <thead>
+                <tr><th>Utilisateur</th><th>Niveau</th><th>Coach</th><th>Vidéo / Audio</th><th>Statut</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Daniel</td><td class="mono">A2</td><td>Maya · Mentor A2</td><td class="mono">5/5 · 10/10</td><td><span class="tag emerald">Actif</span></td></tr>
+                <tr><td>Alex</td><td class="mono">A2</td><td>Maya · Mentor A2</td><td class="mono">5/5 · 10/10</td><td><span class="tag emerald">Actif</span></td></tr>
+                <tr><td>Sophia</td><td class="mono">C1</td><td>Marcus · Directeur C1</td><td class="mono">5/5 · 10/10</td><td><span class="tag indigo">Avancé</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</body>
+</html>
